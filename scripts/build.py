@@ -637,7 +637,6 @@ def ghstats(t, s):
 <g class="s1"><circle class="track f" cx="{rx}" cy="{ry}" r="{rr}" style="animation-delay:.2s"/></g>
 <g class="s4"><circle class="arc" cx="{rx}" cy="{ry}" r="{rr}" transform="rotate(-90 {rx} {ry})" style="animation:fill 1.4s cubic-bezier(.6,0,.2,1) .4s forwards,refill {LOOP}s cubic-bezier(.4,0,.2,1) {LOOP_START + .4}s infinite"/></g>
 <text x="{rx}" y="{ry + 10}" class="fg r" font-size="28" font-weight="700" text-anchor="middle" style="animation-delay:.9s">{level}</text>
-<text x="{rx}" y="{ry + rr + 30}" class="faint r" font-size="11" text-anchor="middle" style="animation-delay:1s">top {pct:.0f}%</text>
 {''.join(items)}
 {hopper}
 {''.join(bars)}
