@@ -104,17 +104,17 @@ PROJECTS = [
         "tags": ["typescript", "web"],
     },
     {
-        "slug": "barloom",
-        "repo": "barloom",
-        "name": "barloom",
-        "desc": ["a windows 11 style taskbar for macOS", "that replaces the dock."],
-        "tags": ["swift", "macOS"],
-    },
-    {
         "slug": "peace",
         "repo": "peacemusic",
         "name": "peace",
         "desc": ["a calmer front end for apple music with", "album art visualizers and synced lyrics."],
+        "tags": ["swift", "macOS"],
+    },
+    {
+        "slug": "barloom",
+        "repo": "barloom",
+        "name": "barloom",
+        "desc": ["a windows 11 style taskbar for macOS", "that replaces the dock."],
         "tags": ["swift", "macOS"],
     },
     {
