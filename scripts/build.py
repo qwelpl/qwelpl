@@ -140,6 +140,16 @@ PROJECTS = [
     },
 ]
 
+HACKATHONS = [
+    {
+        "slug": "warden",
+        "repo": "vikinghacks",
+        "name": "warden",
+        "desc": ["an ai lockdown browser as a chrome", "extension. built at vikinghacks."],
+        "tags": ["javascript", "extension"],
+    },
+]
+
 
 def gql(query, variables=None):
     token = os.environ["GH_TOKEN"]
@@ -1295,7 +1305,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     users = tiledrop_users()
     s = fetch()
-    for p in PROJECTS:
+    for p in PROJECTS + HACKATHONS:
         p["meta"] = []
         if p["repo"] in s["repo_stars"]:
             p["meta"].append(("star", s["repo_stars"][p["repo"]]))
@@ -1319,10 +1329,12 @@ def main():
             (OUT / f"link-{slug}-{name}.svg").write_text(tint(pill(t, label, icon, i, *count)))
         for i, p in enumerate(PROJECTS):
             (OUT / f"{p['slug']}-{name}.svg").write_text(tint(card(t, p, i % 2, i)))
+        for i, p in enumerate(HACKATHONS):
+            (OUT / f"{p['slug']}-{name}.svg").write_text(tint(card(t, p, i % 2, i + len(PROJECTS))))
         for icon in icons:
             (OUT / "stack" / f"{icon}-{name}.svg").write_text(skillicon(icon, name))
         for i, c in enumerate(contrib):
-            (OUT / f"{c['slug']}-{name}.svg").write_text(tint(card(t, c, i % 2, i + len(PROJECTS))))
+            (OUT / f"{c['slug']}-{name}.svg").write_text(tint(card(t, c, i % 2, i + len(PROJECTS) + len(HACKATHONS))))
     for old in OUT.glob("contrib-*.svg"):
         if not any(old.name.startswith(c["slug"] + "-") for c in contrib):
             old.unlink()

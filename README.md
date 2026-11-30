@@ -17,6 +17,12 @@
 
 <br>
 
+### hackathons
+
+<a href="https://github.com/qwelpl/vikinghacks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/warden-dark.svg"><img alt="warden" src="assets/warden-light.svg" width="49%"></picture></a>
+
+<br>
+
 ### contributed to
 
 <a href="https://github.com/talkvalue/Buddi/pulls?q=is%3Apr+author%3Aqwelpl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contrib-talkvalue-buddi-dark.svg"><img alt="talkvalue / Buddi" src="assets/contrib-talkvalue-buddi-light.svg" width="49%"></picture></a>&nbsp;<a href="https://github.com/Ashwagandhae/debate-flow/pulls?q=is%3Apr+author%3Aqwelpl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contrib-ashwagandhae-debate-flow-dark.svg"><img alt="Ashwagandhae / debate-flow" src="assets/contrib-ashwagandhae-debate-flow-light.svg" width="49%"></picture></a>
@@ -46,8 +52,8 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/bash-dark.svg"><img alt="Shell" title="Shell" src="assets/stack/bash-light.svg" height="40"></picture>&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/html-dark.svg"><img alt="HTML" title="HTML" src="assets/stack/html-light.svg" height="40"></picture>&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/ruby-dark.svg"><img alt="Ruby" title="Ruby" src="assets/stack/ruby-light.svg" height="40"></picture>&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/tailwind-dark.svg"><img alt="Tailwind CSS" title="Tailwind CSS" src="assets/stack/tailwind-light.svg" height="40"></picture>&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/react-dark.svg"><img alt="React" title="React" src="assets/stack/react-light.svg" height="40"></picture>&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/vercel-dark.svg"><img alt="Vercel" title="Vercel" src="assets/stack/vercel-light.svg" height="40"></picture>&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/tailwind-dark.svg"><img alt="Tailwind CSS" title="Tailwind CSS" src="assets/stack/tailwind-light.svg" height="40"></picture>&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/supabase-dark.svg"><img alt="Supabase" title="Supabase" src="assets/stack/supabase-light.svg" height="40"></picture>&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/nextjs-dark.svg"><img alt="Next.js" title="Next.js" src="assets/stack/nextjs-light.svg" height="40"></picture>&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/supabase-dark.svg"><img alt="Supabase" title="Supabase" src="assets/stack/supabase-light.svg" height="40"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/vercel-dark.svg"><img alt="Vercel" title="Vercel" src="assets/stack/vercel-light.svg" height="40"></picture>
