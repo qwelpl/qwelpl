@@ -341,7 +341,7 @@ def header(t, s):
 {hide}
 <g transform="translate(10,0)">
 <text x="2" y="48" class="mute r" font-size="18">hey there, i'm</text>
-<text x="0" y="118" class="fg r" font-size="72" font-weight="700" style="animation-delay:.12s">aarav</text>
+<text x="0" y="118" class="fg r" font-size="72" font-weight="700" style="animation-delay:.12s">qwelpl</text>
 <text x="2" y="160" class="mute f" font-size="22" style="animation-delay:.9s">i build</text>
 {''.join(cyc)}
 </g>
