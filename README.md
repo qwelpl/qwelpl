@@ -2,7 +2,8 @@
 
 <a href="https://tile-drop.com/q_welpl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-site-dark.svg"><img alt="website" src="assets/link-site-light.svg"></picture></a>&nbsp;
 <a href="mailto:aaravgulrajani19@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img alt="email" src="assets/link-email-light.svg"></picture></a>&nbsp;
-<a href="https://www.instagram.com/aarav.gulrajani/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-instagram-dark.svg"><img alt="instagram" src="assets/link-instagram-light.svg"></picture></a>
+<a href="https://www.instagram.com/aarav.gulrajani/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-instagram-dark.svg"><img alt="instagram" src="assets/link-instagram-light.svg"></picture></a>&nbsp;
+<a href="https://github.com/qwelpl/qwelpl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-star-dark.svg"><img alt="star this readme" src="assets/link-star-light.svg"></picture></a>
 
 <br>
 
@@ -47,6 +48,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/ruby-dark.svg"><img alt="Ruby" title="Ruby" src="assets/stack/ruby-light.svg" height="40"></picture>&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/react-dark.svg"><img alt="React" title="React" src="assets/stack/react-light.svg" height="40"></picture>&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/tailwind-dark.svg"><img alt="Tailwind CSS" title="Tailwind CSS" src="assets/stack/tailwind-light.svg" height="40"></picture>&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/supabase-dark.svg"><img alt="Supabase" title="Supabase" src="assets/stack/supabase-light.svg" height="40"></picture>&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/nextjs-dark.svg"><img alt="Next.js" title="Next.js" src="assets/stack/nextjs-light.svg" height="40"></picture>&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/vercel-dark.svg"><img alt="Vercel" title="Vercel" src="assets/stack/vercel-light.svg" height="40"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/vercel-dark.svg"><img alt="Vercel" title="Vercel" src="assets/stack/vercel-light.svg" height="40"></picture>&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/supabase-dark.svg"><img alt="Supabase" title="Supabase" src="assets/stack/supabase-light.svg" height="40"></picture>

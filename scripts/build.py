@@ -98,36 +98,42 @@ DEP_ICONS = {
 PROJECTS = [
     {
         "slug": "tiledrop",
+        "repo": "tiledrop",
         "name": "tiledrop",
         "desc": ["the thing powering my website.", ""],
         "tags": ["typescript", "web"],
     },
     {
         "slug": "barloom",
+        "repo": "barloom",
         "name": "barloom",
         "desc": ["a windows 11 style taskbar for macOS", "that replaces the dock."],
         "tags": ["swift", "macOS"],
     },
     {
         "slug": "peace",
+        "repo": "peacemusic",
         "name": "peace",
         "desc": ["a calmer front end for apple music with", "album art visualizers and synced lyrics."],
         "tags": ["swift", "macOS"],
     },
     {
         "slug": "quovine",
+        "repo": "stem-nb",
         "name": "quovine",
         "desc": ["a collaborative doc editor with live", "cursors, in-doc chat and version history."],
         "tags": ["next.js", "supabase"],
     },
     {
         "slug": "wildfire",
+        "repo": "wildfire",
         "name": "wildfire",
         "desc": ["a daily word puzzle. burn the whole 5x5", "board in as few words as you can."],
         "tags": ["javascript", "game"],
     },
     {
         "slug": "mirror-repo",
+        "repo": "mirror-repo",
         "name": "mirror-repo",
         "desc": ["one command for paired gitlab + github", "repos with push mirroring."],
         "tags": ["shell", "cli"],
@@ -227,6 +233,7 @@ def fetch():
         },
         "repos": u["repositories"]["totalCount"],
         "stars": stars,
+        "repo_stars": {r["name"]: r["stargazerCount"] for r in u["repositories"]["nodes"]},
         "followers": u["followers"]["totalCount"],
         "current": current,
         "longest": longest,
@@ -366,6 +373,7 @@ def pill(t, label, icon, i):
         "mail": '<rect x="-6.5" y="-4.5" width="13" height="9" rx="1.5"/><path d="M-6 -3.5l6 4.5 6-4.5"/>',
         "ig": '<rect x="-6.5" y="-6.5" width="13" height="13" rx="3.8"/><circle r="3"/><circle cx="3.6" cy="-3.6" r=".35"/>',
         "gh": '<path d="M-5 -1l-3 3 3 3M5 -1l3 3-3 3M2 -6l-4 13"/>',
+        "star": ICONS["star"],
     }
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 {style(t, extra)}
@@ -1276,10 +1284,14 @@ def tiledrop_users():
 def main():
     OUT.mkdir(exist_ok=True)
     users = tiledrop_users()
-    for p in PROJECTS:
-        if p["slug"] == "tiledrop" and users is not None:
-            p["meta"] = [("user", f"{users:,} users")]
     s = fetch()
+    for p in PROJECTS:
+        p["meta"] = []
+        if p["repo"] in s["repo_stars"]:
+            p["meta"].append(("star", s["repo_stars"][p["repo"]]))
+        if p["slug"] == "tiledrop" and users is not None:
+            p["meta"].append(("user", f"{users:,} users"))
+    links = LINKS + [("star", f"star me · {s['repo_stars'].get(LOGIN, 0)}", "star")]
     contrib = contributed()
     icons = stack_icons(s)
     (OUT / "stack").mkdir(exist_ok=True)
@@ -1293,7 +1305,7 @@ def main():
         (OUT / f"stats-{name}.svg").write_text(tint(stats(t, s)))
         (OUT / f"ghstats-{name}.svg").write_text(tint(ghstats(t, s)))
         (OUT / f"langs-{name}.svg").write_text(tint(languages(t, s)))
-        for i, (slug, label, icon) in enumerate(LINKS):
+        for i, (slug, label, icon) in enumerate(links):
             (OUT / f"link-{slug}-{name}.svg").write_text(tint(pill(t, label, icon, i)))
         for i, p in enumerate(PROJECTS):
             (OUT / f"{p['slug']}-{name}.svg").write_text(tint(card(t, p, i % 2, i)))
@@ -1305,7 +1317,7 @@ def main():
         if not any(old.name.startswith(c["slug"] + "-") for c in contrib):
             old.unlink()
     write_readme(contrib, icons)
-    print(json.dumps({k: v for k, v in s.items() if k not in ("days", "langs", "latest")}))
+    print(json.dumps({k: v for k, v in s.items() if k not in ("days", "langs", "latest", "repo_stars")}))
 
 
 if __name__ == "__main__":
