@@ -32,6 +32,7 @@
 
 .pl{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
 .ic{stroke:#656d76;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dv{stroke:#d0d7de;stroke-width:1}
 
 </style>
 <g class="a3">
@@ -39,6 +40,7 @@
 <rect class="pl" x=".5" y=".5" width="208" height="31" rx="15.5"/>
 <g class="ic" transform="translate(20,16)"><circle cx="0" cy="0" r="6"/><path d="M-6 0h12M0-6c2.5 3 2.5 9 0 12M0-6c-2.5 3-2.5 9 0 12"/></g>
 <text x="34" y="20.5" class="fg" font-size="13" font-weight="500">tile-drop.com/q_welpl</text>
+
 </g>
 </g>
 </svg>

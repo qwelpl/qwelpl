@@ -361,13 +361,22 @@ def header(t, s):
 </svg>"""
 
 
-def pill(t, label, icon, i):
+def pill(t, label, icon, i, count=None):
     tw = len(label) * 7.6
-    w, h = int(tw + 50), 32
+    cw = len(str(count)) * 7.8 + 26 if count is not None else 0
+    w, h = int(tw + (38 if cw else 50) + cw), 32
     extra = f"""
 .pl{{fill:{t['card']};stroke:{t['border']};stroke-width:1}}
 .ic{{stroke:{t['mute']};stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}}
+.dv{{stroke:{t['border']};stroke-width:1}}
 """
+    tail = ""
+    if count is not None:
+        x = w - cw
+        tail = (
+            f'<line class="dv" x1="{x:.1f}" y1="7" x2="{x:.1f}" y2="25"/>'
+            f'<text x="{x + cw / 2 - 4:.1f}" y="20.5" class="mute mono" font-size="13" text-anchor="middle">{count}</text>'
+        )
     icons = {
         "web": '<circle cx="0" cy="0" r="6"/><path d="M-6 0h12M0-6c2.5 3 2.5 9 0 12M0-6c-2.5 3-2.5 9 0 12"/>',
         "mail": '<rect x="-6.5" y="-4.5" width="13" height="9" rx="1.5"/><path d="M-6 -3.5l6 4.5 6-4.5"/>',
@@ -381,6 +390,7 @@ def pill(t, label, icon, i):
 <rect class="pl" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{h / 2 - .5}"/>
 <g class="ic" transform="translate(20,16)">{icons[icon]}</g>
 <text x="34" y="20.5" class="fg" font-size="13" font-weight="500">{escape(label)}</text>
+{tail}
 </g>
 </svg>"""
 
@@ -1291,7 +1301,7 @@ def main():
             p["meta"].append(("star", s["repo_stars"][p["repo"]]))
         if p["slug"] == "tiledrop" and users is not None:
             p["meta"].append(("user", f"{users:,} users"))
-    links = LINKS + [("star", f"star me · {s['repo_stars'].get(LOGIN, 0)}", "star")]
+    links = LINKS + [("star", "star me", "star", s["repo_stars"].get(LOGIN, 0))]
     contrib = contributed()
     icons = stack_icons(s)
     (OUT / "stack").mkdir(exist_ok=True)
@@ -1305,8 +1315,8 @@ def main():
         (OUT / f"stats-{name}.svg").write_text(tint(stats(t, s)))
         (OUT / f"ghstats-{name}.svg").write_text(tint(ghstats(t, s)))
         (OUT / f"langs-{name}.svg").write_text(tint(languages(t, s)))
-        for i, (slug, label, icon) in enumerate(links):
-            (OUT / f"link-{slug}-{name}.svg").write_text(tint(pill(t, label, icon, i)))
+        for i, (slug, label, icon, *count) in enumerate(links):
+            (OUT / f"link-{slug}-{name}.svg").write_text(tint(pill(t, label, icon, i, *count)))
         for i, p in enumerate(PROJECTS):
             (OUT / f"{p['slug']}-{name}.svg").write_text(tint(card(t, p, i % 2, i)))
         for icon in icons:

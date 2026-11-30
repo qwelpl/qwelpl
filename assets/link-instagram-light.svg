@@ -32,6 +32,7 @@
 
 .pl{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
 .ic{stroke:#656d76;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dv{stroke:#d0d7de;stroke-width:1}
 
 </style>
 <g class="a3">
@@ -39,6 +40,7 @@
 <rect class="pl" x=".5" y=".5" width="132" height="31" rx="15.5"/>
 <g class="ic" transform="translate(20,16)"><rect x="-6.5" y="-6.5" width="13" height="13" rx="3.8"/><circle r="3"/><circle cx="3.6" cy="-3.6" r=".35"/></g>
 <text x="34" y="20.5" class="fg" font-size="13" font-weight="500">say hi (p2)</text>
+
 </g>
 </g>
 </svg>
