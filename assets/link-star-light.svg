@@ -40,7 +40,7 @@
 <rect class="pl" x=".5" y=".5" width="123" height="31" rx="15.5"/>
 <g class="ic" transform="translate(20,16)"><path d="M0.00 -6.20 L1.59 -2.18 L5.90 -1.92 L2.57 0.83 L3.64 5.02 L0.00 2.70 L-3.64 5.02 L-2.57 0.83 L-5.90 -1.92 L-1.59 -2.18Z"/></g>
 <text x="34" y="20.5" class="fg" font-size="13" font-weight="500">star me</text>
-<line class="dv" x1="90.2" y1="7" x2="90.2" y2="25"/><text x="103.1" y="20.5" class="mute mono" font-size="13" text-anchor="middle">2</text>
+<line class="dv" x1="90.2" y1="7" x2="90.2" y2="25"/><text x="103.1" y="20.5" class="mute mono" font-size="13" text-anchor="middle">3</text>
 </g>
 </g>
 </svg>
