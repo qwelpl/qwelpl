@@ -104,6 +104,13 @@ PROJECTS = [
         "tags": ["typescript", "web"],
     },
     {
+        "slug": "vidsheet",
+        "repo": "vidsheet-v2",
+        "name": "vidsheet",
+        "desc": ["turns synthesia style piano videos back", "into midi and sheet music."],
+        "tags": ["python", "opencv"],
+    },
+    {
         "slug": "peace",
         "repo": "peacemusic",
         "name": "peace",
@@ -147,6 +154,13 @@ HACKATHONS = [
         "name": "warden",
         "desc": ["an ai lockdown browser as a chrome", "extension. built at vikinghacks."],
         "tags": ["javascript", "extension"],
+    },
+    {
+        "slug": "earwitness",
+        "repo": "earwitness",
+        "name": "earwitness",
+        "desc": ["catches words whisper made up by checking", "the audio. build 4 all + arbiter hacks."],
+        "tags": ["python", "speech"],
     },
 ]
 
