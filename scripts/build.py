@@ -155,6 +155,7 @@ HACKATHONS = [
         "desc": ["catches words whisper made up by checking", "the transcript against the audio."],
         "tags": ["python", "speech"],
         "badge": "hackathon winner",
+        "participants": 358,
     },
     {
         "slug": "warden",
@@ -1337,6 +1338,8 @@ def main():
     s = fetch()
     for p in PROJECTS + HACKATHONS:
         p["meta"] = []
+        if "participants" in p:
+            p["meta"].append(("user", f"{p['participants']} participants"))
         if p["repo"] in s["repo_stars"]:
             p["meta"].append(("star", s["repo_stars"][p["repo"]]))
         if p["slug"] == "tiledrop" and users is not None:
