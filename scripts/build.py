@@ -152,7 +152,7 @@ HACKATHONS = [
         "slug": "earwitness",
         "repo": "earwitness",
         "name": "earwitness",
-        "desc": ["catches words whisper made up by checking", "the audio. won best ai for healthcare."],
+        "desc": ["catches words whisper made up by checking", "the transcript against the audio."],
         "tags": ["python", "speech"],
         "badge": "hackathon winner",
     },
