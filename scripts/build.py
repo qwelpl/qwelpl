@@ -149,18 +149,18 @@ PROJECTS = [
 
 HACKATHONS = [
     {
+        "slug": "earwitness",
+        "repo": "earwitness",
+        "name": "earwitness",
+        "desc": ["catches words whisper made up by checking", "the audio. won best ai for healthcare."],
+        "tags": ["hackathon winner", "python", "speech"],
+    },
+    {
         "slug": "warden",
         "repo": "vikinghacks",
         "name": "warden",
         "desc": ["an ai lockdown browser as a chrome", "extension. built at vikinghacks."],
         "tags": ["javascript", "extension"],
-    },
-    {
-        "slug": "earwitness",
-        "repo": "earwitness",
-        "name": "earwitness",
-        "desc": ["catches words whisper made up by checking", "the audio. build 4 all + arbiter hacks."],
-        "tags": ["python", "speech"],
     },
 ]
 
