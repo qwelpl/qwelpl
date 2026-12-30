@@ -153,7 +153,8 @@ HACKATHONS = [
         "repo": "earwitness",
         "name": "earwitness",
         "desc": ["catches words whisper made up by checking", "the audio. won best ai for healthcare."],
-        "tags": ["hackathon winner", "python", "speech"],
+        "tags": ["python", "speech"],
+        "badge": "hackathon winner",
     },
     {
         "slug": "warden",
@@ -462,6 +463,16 @@ def card(t, p, i, k=0):
             f'<text x="{tx + 9}" y="110" class="faint" font-size="11">{escape(tag)}</text></g>'
         )
         tx += tw + 8
+    badge = ""
+    if p.get("badge"):
+        bw = len(p["badge"]) * 7.8 + 24
+        bx = 354 - bw
+        badge = (
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="11.5" fill="none" stroke="#f5b301" stroke-width="2"/>'
+            f'<rect x="{bx:.1f}" y="20" width="{bw:.1f}" height="26" rx="13" fill="#f5b301"/>'
+            f'<text x="{bx + bw / 2:.1f}" y="37.5" text-anchor="middle" font-size="13" font-weight="700" '
+            f'style="fill:#1f2328;font-family:{SANS}">{escape(p["badge"])}</text>'
+        )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 {style(t, extra)}
 <rect class="card" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12"/>
@@ -473,6 +484,7 @@ def card(t, p, i, k=0):
 <text x="24" y="80" class="mute r" font-size="13" style="animation-delay:{d + 0.48:.2f}s">{escape(p['desc'][1])}</text>
 {''.join(tags)}
 {''.join(meta)}
+{badge}
 </svg>"""
 
 
