@@ -442,6 +442,10 @@ def card(t, p, i, k=0):
 {fig_css(t['card'])}
 {pk_css}
 """
+    if p.get("badge"):
+        extra += """.lap{fill:none;stroke:#f5b301;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:30 20;animation:lap 5s linear infinite}
+@keyframes lap{to{stroke-dashoffset:-50}}
+"""
     d = 0.15 * i
     meta = []
     mx = w - 24
@@ -465,12 +469,13 @@ def card(t, p, i, k=0):
         tx += tw + 8
     badge = ""
     if p.get("badge"):
-        bw = len(p["badge"]) * 7.8 + 24
+        bw = len(p["badge"]) * 5.7 + 16
         bx = 354 - bw
         badge = (
-            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="11.5" fill="none" stroke="#f5b301" stroke-width="2"/>'
-            f'<rect x="{bx:.1f}" y="20" width="{bw:.1f}" height="26" rx="13" fill="#f5b301"/>'
-            f'<text x="{bx + bw / 2:.1f}" y="37.5" text-anchor="middle" font-size="13" font-weight="700" '
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="11.5" fill="none" stroke="#f5b301" stroke-width="2" opacity=".3"/>'
+            f'<rect class="lap" x="1" y="1" width="{w - 2}" height="{h - 2}" rx="11.5" pathLength="100"/>'
+            f'<rect x="{bx:.1f}" y="25" width="{bw:.1f}" height="18" rx="9" fill="#f5b301"/>'
+            f'<text x="{bx + bw / 2:.1f}" y="37.5" text-anchor="middle" font-size="10.5" font-weight="700" '
             f'style="fill:#1f2328;font-family:{SANS}">{escape(p["badge"])}</text>'
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
