@@ -21,8 +21,11 @@
 
 ### hackathons
 
-<a href="https://earwitness-ten.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/earwitness-dark.svg"><img alt="earwitness" src="assets/earwitness-light.svg" width="49%"></picture></a>&nbsp;<a href="https://github.com/qwelpl/vikinghacks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/warden-dark.svg"><img alt="warden" src="assets/warden-light.svg" width="49%"></picture></a>
+<a href="https://stillhere-eta.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stillhere-dark.svg"><img alt="stillhere" src="assets/stillhere-light.svg" width="49%"></picture></a>&nbsp;<a href="https://earwitness-ten.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/earwitness-dark.svg"><img alt="earwitness" src="assets/earwitness-light.svg" width="49%"></picture></a>
 
+<a href="https://github.com/qwelpl/vikinghacks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/warden-dark.svg"><img alt="warden" src="assets/warden-light.svg" width="49%"></picture></a>
+
+stillhere won 1st place at <a href="https://neuroai-hackathon.devpost.com/">neuroai hackathon</a>.<br>
 earwitness won best ai for healthcare project at <a href="https://ai-for-humanity.devpost.com/">ai for humanity</a>.
 
 <br>

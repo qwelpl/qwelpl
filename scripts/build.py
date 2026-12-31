@@ -149,6 +149,15 @@ PROJECTS = [
 
 HACKATHONS = [
     {
+        "slug": "stillhere",
+        "repo": "stillhere",
+        "name": "stillhere",
+        "desc": ["a phone test for whether someone who looks", "unresponsive is following commands."],
+        "tags": ["javascript", "neuro"],
+        "badge": "hackathon winner",
+        "participants": 166,
+    },
+    {
         "slug": "earwitness",
         "repo": "earwitness",
         "name": "earwitness",
