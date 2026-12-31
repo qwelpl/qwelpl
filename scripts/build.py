@@ -154,7 +154,8 @@ HACKATHONS = [
         "name": "stillhere",
         "desc": ["a phone test for whether someone who looks", "unresponsive is following commands."],
         "tags": ["javascript", "neuro"],
-        "badge": "hackathon winner",
+        "badge": "1st place",
+        "grand": True,
         "participants": 166,
     },
     {
@@ -430,6 +431,23 @@ def pill(t, label, icon, i, count=None):
 </svg>"""
 
 
+def laurel(r=11, n=6):
+    """left half of a wreath around 0,0. mirror it for the right half"""
+    import math
+    out = []
+    for j in range(n):
+        a = math.radians(112 + j * 25)
+        x, y = r * math.cos(a), r * math.sin(a)
+        size = 1 - j * .07
+        turn = math.degrees(a) + 90
+        for side in (-38, 38):
+            out.append(
+                f'<path transform="translate({x:.2f},{y:.2f}) rotate({turn + side:.0f}) scale({size:.2f})" '
+                'd="M0 0C1.4 -2 4 -2 5.8 0C4 2 1.4 2 0 0Z"/>'
+            )
+    return "".join(out)
+
+
 def card(t, p, i, k=0):
     w, h = 410, 132
     owner, _, repo = p["name"].rpartition(" / ")
@@ -455,6 +473,13 @@ def card(t, p, i, k=0):
     if p.get("badge"):
         extra += """.lap{fill:none;stroke:#f5b301;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:30 20;animation:lap 5s linear infinite}
 @keyframes lap{to{stroke-dashoffset:-50}}
+"""
+    if p.get("grand"):
+        gold = "#8a5a00" if t["card"] != THEMES["dark"]["card"] else "#ffd35c"
+        extra += f""".gold{{fill:{gold}}}
+.sheen{{animation:sheen 7s ease-in-out 1.5s infinite}}
+@keyframes sheen{{0%{{transform:translateX(-160px)}}30%,100%{{transform:translateX(560px)}}}}
+@media (prefers-reduced-motion:reduce){{.sheen,.lap{{animation:none}}}}
 """
     d = 0.15 * i
     meta = []
@@ -488,9 +513,29 @@ def card(t, p, i, k=0):
             f'<text x="{bx + bw / 2:.1f}" y="37.5" text-anchor="middle" font-size="10.5" font-weight="700" '
             f'style="fill:#1f2328;font-family:{SANS}">{escape(p["badge"])}</text>'
         )
+    foil = ""
+    if p.get("grand"):
+        # overall wins get foil and a wreath, category wins keep the pill
+        foil = (
+            '<defs><linearGradient id="foil" x2="1" y2="1"><stop stop-color="#f5b301" stop-opacity=".34"/>'
+            '<stop offset=".55" stop-color="#f5b301" stop-opacity=".07"/><stop offset="1" stop-color="#f5b301" stop-opacity=".26"/></linearGradient>'
+            '<linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff3c4" stop-opacity=".45"/>'
+            '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="in"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="11.5"/></clipPath></defs>'
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="11.5" fill="url(#foil)"/>'
+            f'<g clip-path="url(#in)"><g class="sheen"><rect y="-20" width="90" height="{h + 40}" fill="url(#shine)" transform="skewX(-20)"/></g></g>'
+        )
+        half = laurel()
+        badge = (
+            f'<rect x="1.25" y="1.25" width="{w - 2.5}" height="{h - 2.5}" rx="11.5" fill="none" stroke="#f5b301" stroke-width="2.5"/>'
+            f'<rect x="5.5" y="5.5" width="{w - 11}" height="{h - 11}" rx="8" fill="none" stroke="#f5b301" opacity=".45"/>'
+            f'<g class="gold"><g transform="translate(284,34)">{half}</g><g transform="translate(339,34) scale(-1,1)">{half}</g>'
+            f'<text x="311.5" y="38.5" text-anchor="middle" font-size="13" font-weight="700" style="font-family:{SANS}">{escape(p["badge"])}</text></g>'
+        )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 {style(t, extra)}
 <rect class="card" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12"/>
+{foil}
 <rect class="edge" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12"/>
 {pk}
 <text x="24" y="38" class="fg r" font-size="17" font-weight="600" style="animation-delay:{d + 0.2:.2f}s">{title}</text>
