@@ -2,7 +2,7 @@ import json
 import os
 import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -1386,6 +1386,51 @@ def tiledrop_users():
         return None
 
 
+# repos on the website that aren't mine
+SITE_REPOS = ["talkvalue/Buddi"]
+
+
+def site_data():
+    """github numbers for the personal website, so visitors don't hit the api limit"""
+    now = datetime.now(timezone.utc)
+    u = gql(
+        """query($l:String!,$f:DateTime!,$t:DateTime!){user(login:$l){
+        avatarUrl bio followers{totalCount} following{totalCount}
+        repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER){totalCount
+        nodes{nameWithOwner stargazerCount primaryLanguage{name}}}
+        contributionsCollection(from:$f,to:$t){commitContributionsByRepository(maxRepositories:50){
+        repository{nameWithOwner isPrivate}
+        days:contributions(first:7,orderBy:{field:OCCURRED_AT,direction:DESC}){nodes{occurredAt commitCount}}}}}}""",
+        {"l": LOGIN, "f": (now - timedelta(days=7)).isoformat(), "t": now.isoformat()},
+    )["user"]
+    stars = {r["nameWithOwner"]: r["stargazerCount"] for r in u["repositories"]["nodes"]}
+    for name in SITE_REPOS:
+        owner, repo = name.split("/")
+        r = gql("query($o:String!,$n:String!){repository(owner:$o,name:$n){stargazerCount}}", {"o": owner, "n": repo})
+        stars[name] = r["repository"]["stargazerCount"]
+    active = []
+    for c in u["contributionsCollection"]["commitContributionsByRepository"]:
+        days = c["days"]["nodes"]
+        if c["repository"]["isPrivate"] or not days:
+            continue
+        active.append({
+            "name": c["repository"]["nameWithOwner"],
+            "commits": sum(d["commitCount"] for d in days),
+            "last": days[0]["occurredAt"],
+        })
+    return {
+        "at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "user": {
+            "avatar_url": u["avatarUrl"], "bio": u["bio"], "public_repos": u["repositories"]["totalCount"],
+            "followers": u["followers"]["totalCount"], "following": u["following"]["totalCount"],
+        },
+        "langs": [r["primaryLanguage"]["name"] for r in u["repositories"]["nodes"] if r["primaryLanguage"]],
+        "stars": stars,
+        "total_stars": sum(r["stargazerCount"] for r in u["repositories"]["nodes"]),
+        "active": active,
+    }
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     users = tiledrop_users()
@@ -1426,6 +1471,7 @@ def main():
         if not any(old.name.startswith(c["slug"] + "-") for c in contrib):
             old.unlink()
     write_readme(contrib, icons)
+    (OUT / "site.json").write_text(json.dumps(site_data(), indent=1) + "\n")
     print(json.dumps({k: v for k, v in s.items() if k not in ("days", "langs", "latest", "repo_stars")}))
 
 

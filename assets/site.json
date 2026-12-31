@@ -1,0 +1,118 @@
+{
+ "at": "2026-12-31T20:55:08Z",
+ "user": {
+  "avatar_url": "https://avatars.githubusercontent.com/u/199853382?u=dd5375c0cb64403532b2f5224bd428808ca3db62&v=4",
+  "bio": "hey \ud83d\udc4b . I like to code projects for fun\r\ncheck out my website!\r\n",
+  "public_repos": 28,
+  "followers": 14,
+  "following": 11
+ },
+ "langs": [
+  "Python",
+  "C++",
+  "C++",
+  "C++",
+  "Python",
+  "C++",
+  "JavaScript",
+  "TypeScript",
+  "Shell",
+  "Ruby",
+  "HTML",
+  "Swift",
+  "CSS",
+  "Svelte",
+  "Python",
+  "Ruby",
+  "JavaScript",
+  "Swift",
+  "Swift",
+  "Python",
+  "Python",
+  "JavaScript",
+  "Python",
+  "Python",
+  "JavaScript",
+  "JavaScript",
+  "JavaScript"
+ ],
+ "stars": {
+  "qwelpl/usaco-solutions-bronze": 0,
+  "qwelpl/usaco-solutions-silver": 0,
+  "qwelpl/cses": 0,
+  "qwelpl/yosupo-solutions": 0,
+  "qwelpl/wordle-bot": 0,
+  "qwelpl/codeforces": 0,
+  "qwelpl/vikinghacks": 1,
+  "qwelpl/stem-nb": 1,
+  "qwelpl/mirror-repo": 1,
+  "qwelpl/homebrew-tap": 0,
+  "qwelpl/liquid-glass-new-tab": 0,
+  "qwelpl/Buddi": 0,
+  "qwelpl/tabroom-client": 0,
+  "qwelpl/debate-flow": 0,
+  "qwelpl/vidsheet-v2": 0,
+  "qwelpl/homebrew-vidsheet": 0,
+  "qwelpl/scoop-vidsheet": 0,
+  "qwelpl/wildfire": 0,
+  "qwelpl/peacemusic": 0,
+  "qwelpl/barloom": 0,
+  "qwelpl/qwelpl": 6,
+  "qwelpl/earwitness": 1,
+  "qwelpl/stillhere": 0,
+  "qwelpl/hourshare": 0,
+  "qwelpl/dry-promise": 0,
+  "qwelpl/treestimony": 0,
+  "qwelpl/snow-day-list": 0,
+  "qwelpl/same-pill": 0,
+  "talkvalue/Buddi": 92
+ },
+ "total_stars": 10,
+ "active": [
+  {
+   "name": "qwelpl/treestimony",
+   "commits": 161,
+   "last": "2026-12-30T08:00:00Z"
+  },
+  {
+   "name": "qwelpl/same-pill",
+   "commits": 80,
+   "last": "2026-12-30T08:00:00Z"
+  },
+  {
+   "name": "qwelpl/snow-day-list",
+   "commits": 69,
+   "last": "2026-12-29T08:00:00Z"
+  },
+  {
+   "name": "qwelpl/stillhere",
+   "commits": 37,
+   "last": "2026-12-28T08:00:00Z"
+  },
+  {
+   "name": "qwelpl/qwelpl",
+   "commits": 11,
+   "last": "2026-12-31T08:00:00Z"
+  },
+  {
+   "name": "VikingHacks/VikingHacksWebsite",
+   "commits": 8,
+   "last": "2026-12-26T08:00:00Z"
+  },
+  {
+   "name": "qwelpl/hourshare",
+   "commits": 5,
+   "last": "2026-12-31T08:00:00Z"
+  },
+  {
+   "name": "qwelpl/earwitness",
+   "commits": 2,
+   "last": "2026-12-29T08:00:00Z"
+  },
+  {
+   "name": "qwelpl/dry-promise",
+   "commits": 1,
+   "last": "2026-12-26T08:00:00Z"
+  }
+ ]
+}
