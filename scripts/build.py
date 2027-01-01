@@ -623,7 +623,7 @@ def stats(t, s):
 <line class="sep f" x1="24" y1="102" x2="{w - 24}" y2="102" style="animation-delay:.4s"/>
 {sr.svg(-4, scale=1.25)}
 {''.join(cells)}
-<text x="24" y="232" class="faint f" font-size="10" style="animation-delay:2s">last 12 months  ·  updated {updated}</text>
+<text x="24" y="232" class="faint f" font-size="10" style="animation-delay:2s">last 12 months, updated {updated}</text>
 {''.join(legend)}
 </svg>"""
 
